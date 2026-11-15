@@ -1,0 +1,165 @@
+[gd_scene format=3 uid="uid://d2sovsn5cunfm"]
+
+[ext_resource type="Script" uid="uid://biojgl1uumq78" path="res://scenes/menus/build_menu.gd" id="1_asuh4"]
+[ext_resource type="Texture2D" uid="uid://mwl0ktydmteu" path="res://resources/buttons/panel-009.png" id="2_i668k"]
+[ext_resource type="FontFile" uid="uid://dsm3s2u78mfqi" path="res://resources/fonts/pixel-ace.otf" id="3_6dosh"]
+[ext_resource type="Texture2D" uid="uid://8yryld5q08qv" path="res://resources/buttons/buld menu buttons.png" id="3_d7874"]
+[ext_resource type="FontFile" uid="uid://dadbpumkdfkfr" path="res://resources/fonts/pixel.otf" id="3_uxllu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bcwru"]
+atlas = ExtResource("3_d7874")
+region = Rect2(0, 11, 0, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nlmfm"]
+atlas = ExtResource("3_d7874")
+region = Rect2(0, 0, 0, 11)
+
+[sub_resource type="LabelSettings" id="LabelSettings_o1rxj"]
+font = ExtResource("3_6dosh")
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_bcwru"]
+font = ExtResource("3_uxllu")
+font_size = 30
+font_color = Color(0, 0, 0, 1)
+
+[node name="buildMenu" type="Node2D" unique_id=1067267694]
+script = ExtResource("1_asuh4")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2093904647]
+offset_right = 1024.0
+offset_bottom = 768.0
+color = Color(0, 0, 0, 0.6666667)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=160440636]
+z_index = 1
+offset_left = 128.0
+offset_top = 128.0
+offset_right = 896.0
+offset_bottom = 640.0
+texture = ExtResource("2_i668k")
+region_rect = Rect2(0, 0, 96, 96)
+patch_margin_left = 24
+patch_margin_top = 24
+patch_margin_right = 24
+patch_margin_bottom = 24
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1526837929]
+z_index = 1
+offset_left = 176.0
+offset_top = 197.0
+offset_right = 856.0
+offset_bottom = 200.0
+color = Color(0, 0, 0, 1)
+
+[node name="shopSelect" type="TextureButton" parent="." unique_id=498711823]
+offset_left = 48.0
+offset_top = 256.0
+offset_right = 73.0
+offset_bottom = 267.0
+scale = Vector2(4, 4)
+texture_normal = SubResource("AtlasTexture_bcwru")
+texture_pressed = SubResource("AtlasTexture_bcwru")
+texture_hover = SubResource("AtlasTexture_bcwru")
+
+[node name="invantorySelect" type="TextureButton" parent="." unique_id=2024750429]
+offset_left = 48.0
+offset_top = 320.0
+offset_right = 73.0
+offset_bottom = 331.0
+scale = Vector2(4, 4)
+texture_normal = SubResource("AtlasTexture_nlmfm")
+texture_pressed = SubResource("AtlasTexture_nlmfm")
+texture_hover = SubResource("AtlasTexture_nlmfm")
+
+[node name="money" type="Label" parent="." unique_id=1459520806]
+z_index = 1
+offset_left = 176.0
+offset_top = 168.0
+offset_right = 244.0
+offset_bottom = 192.0
+text = "$30"
+label_settings = SubResource("LabelSettings_o1rxj")
+
+[node name="shopMenu" type="Node2D" parent="." unique_id=592288641]
+
+[node name="title" type="Label" parent="shopMenu" unique_id=150901655]
+z_index = 1
+offset_left = 192.0
+offset_top = 144.0
+offset_right = 832.0
+offset_bottom = 194.0
+text = "The Shop"
+label_settings = SubResource("LabelSettings_bcwru")
+horizontal_alignment = 1
+
+[node name="lure" type="Button" parent="shopMenu" unique_id=2037128152]
+z_index = 1
+offset_left = 168.0
+offset_top = 232.0
+offset_right = 207.0
+offset_bottom = 263.0
+text = "lure"
+
+[node name="lureLabel" type="Label" parent="shopMenu" unique_id=541438945]
+z_index = 1
+offset_left = 216.0
+offset_top = 232.0
+offset_right = 284.0
+offset_bottom = 256.0
+text = "$30 lure"
+label_settings = SubResource("LabelSettings_o1rxj")
+
+[node name="invantoryMenu" type="Node2D" parent="." unique_id=1057599294]
+visible = false
+
+[node name="title" type="Label" parent="invantoryMenu" unique_id=1359990369]
+z_index = 1
+offset_left = 192.0
+offset_top = 144.0
+offset_right = 832.0
+offset_bottom = 194.0
+text = "Your Invantory"
+label_settings = SubResource("LabelSettings_bcwru")
+horizontal_alignment = 1
+
+[node name="lurePlace" type="Button" parent="invantoryMenu" unique_id=2068687872]
+z_index = 1
+offset_left = 176.0
+offset_top = 224.0
+offset_right = 215.0
+offset_bottom = 255.0
+text = "lure"
+
+[node name="lureLabel" type="Label" parent="invantoryMenu" unique_id=938859802]
+z_index = 1
+offset_left = 176.0
+offset_top = 263.0
+offset_right = 216.0
+offset_bottom = 287.0
+text = "0"
+label_settings = SubResource("LabelSettings_o1rxj")
+horizontal_alignment = 1
+
+[node name="turret" type="Button" parent="invantoryMenu" unique_id=1944883708]
+z_index = 1
+offset_left = 224.0
+offset_top = 224.0
+offset_right = 263.0
+offset_bottom = 255.0
+text = "turret"
+
+[node name="turretLabel" type="Label" parent="invantoryMenu" unique_id=1080238545]
+z_index = 1
+offset_left = 224.0
+offset_top = 263.0
+offset_right = 280.0
+offset_bottom = 287.0
+text = "0"
+label_settings = SubResource("LabelSettings_o1rxj")
+horizontal_alignment = 1
+
+[connection signal="pressed" from="shopSelect" to="." method="_on_shop_select_pressed"]
+[connection signal="pressed" from="invantorySelect" to="." method="_on_invantory_select_pressed"]
+[connection signal="pressed" from="shopMenu/lure" to="." method="_on_lure_pressed"]
+[connection signal="pressed" from="invantoryMenu/lurePlace" to="." method="_on_lure_place_pressed"]

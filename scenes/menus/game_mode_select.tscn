@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://b4nnub84h0q18"]
+
+[ext_resource type="Texture2D" uid="uid://mwl0ktydmteu" path="res://resources/buttons/panel-009.png" id="1_jyc5k"]
+[ext_resource type="Texture2D" uid="uid://bvnwcd7e80e2x" path="res://resources/logoNoBg.png" id="2_8s65g"]
+[ext_resource type="Script" uid="uid://c3ltkhed8gl2y" path="res://scripts/button_manager.gd" id="2_v842a"]
+[ext_resource type="Texture2D" uid="uid://c78ohiresnfl" path="res://resources/buttons/save slots.png" id="2_ylkbm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ylkbm"]
+atlas = ExtResource("2_ylkbm")
+region = Rect2(0, 0, 0, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cccen"]
+atlas = ExtResource("2_ylkbm")
+region = Rect2(0, 14, 0, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ohkse"]
+atlas = ExtResource("2_ylkbm")
+region = Rect2(0, 28, 0, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3jwxw"]
+atlas = ExtResource("2_ylkbm")
+region = Rect2(0, 42, 0, 14)
+
+[node name="save select" type="Node2D" unique_id=1006879947]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=645549167]
+z_index = 1
+offset_left = -15.0
+offset_top = -12.0
+offset_right = 1027.0
+offset_bottom = 773.0
+color = Color(0.16862746, 0.6666667, 1, 0.54901963)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=2095145867]
+visible = false
+z_index = 1
+offset_left = 407.0
+offset_top = 503.0
+offset_right = 601.0
+offset_bottom = 582.0
+texture = ExtResource("1_jyc5k")
+region_rect = Rect2(0, 0, 96, 96)
+patch_margin_left = 24
+patch_margin_top = 24
+patch_margin_right = 24
+patch_margin_bottom = 24
+
+[node name="button-manager" type="Control" parent="." unique_id=908523633]
+z_index = 1
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("2_v842a")
+
+[node name="save1" type="TextureButton" parent="button-manager" unique_id=85774245]
+z_index = 1
+layout_mode = 0
+offset_left = 448.0
+offset_top = 456.0
+offset_right = 481.0
+offset_bottom = 470.0
+scale = Vector2(4, 4)
+texture_normal = SubResource("AtlasTexture_ylkbm")
+texture_pressed = SubResource("AtlasTexture_cccen")
+texture_hover = SubResource("AtlasTexture_cccen")
+
+[node name="save2" type="TextureButton" parent="button-manager" unique_id=1451718272]
+z_index = 1
+layout_mode = 0
+offset_left = 448.0
+offset_top = 536.0
+offset_right = 481.0
+offset_bottom = 550.0
+scale = Vector2(4, 4)
+texture_normal = SubResource("AtlasTexture_ohkse")
+texture_pressed = SubResource("AtlasTexture_3jwxw")
+texture_hover = SubResource("AtlasTexture_3jwxw")
+
+[node name="LogoNoBg" type="Sprite2D" parent="." unique_id=711305122]
+z_index = 1
+position = Vector2(511.99997, 212)
+scale = Vector2(1.0239999, 1.008)
+texture = ExtResource("2_8s65g")
+
+[connection signal="pressed" from="button-manager/save1" to="button-manager" method="_on_save_1_pressed"]
+[connection signal="pressed" from="button-manager/save2" to="button-manager" method="_on_save_2_pressed"]

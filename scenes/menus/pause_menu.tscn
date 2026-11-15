@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://dmq8xnwhwih53"]
+
+[ext_resource type="Script" uid="uid://dbn0bj4muys0h" path="res://scripts/pause_menu.gd" id="1_fwndu"]
+[ext_resource type="Texture2D" uid="uid://5pugjd7akhu4" path="res://resources/buttons/save and quit.png" id="2_7unhi"]
+[ext_resource type="Texture2D" uid="uid://cntnhxwhr4hth" path="res://resources/buttons/resume.png" id="3_2wrho"]
+[ext_resource type="FontFile" uid="uid://dadbpumkdfkfr" path="res://resources/fonts/pixel.otf" id="3_gsnt3"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_2wrho"]
+font = ExtResource("3_gsnt3")
+font_size = 50
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2wrho"]
+atlas = ExtResource("3_2wrho")
+region = Rect2(0, 0, 0, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gh0u6"]
+atlas = ExtResource("3_2wrho")
+region = Rect2(0, 13, 0, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bcwru"]
+atlas = ExtResource("2_7unhi")
+region = Rect2(0, 0, 0, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gsnt3"]
+atlas = ExtResource("2_7unhi")
+region = Rect2(0, 13, 0, 13)
+
+[node name="pause_menu" type="Node2D" unique_id=1964783187]
+script = ExtResource("1_fwndu")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1543545216]
+offset_left = -15.0
+offset_top = -12.0
+offset_right = 1027.0
+offset_bottom = 773.0
+color = Color(0.09199999, 0.17250003, 0.23, 0.54901963)
+
+[node name="title" type="Label" parent="." unique_id=772638000]
+z_index = 1
+offset_left = 184.0
+offset_top = 304.0
+offset_right = 824.0
+offset_bottom = 387.0
+text = "paused"
+label_settings = SubResource("LabelSettings_2wrho")
+horizontal_alignment = 1
+
+[node name="resume" type="TextureButton" parent="." unique_id=1120848804]
+offset_left = 408.0
+offset_top = 528.0
+offset_right = 455.0
+offset_bottom = 541.0
+scale = Vector2(4, 4)
+texture_normal = SubResource("AtlasTexture_2wrho")
+texture_pressed = SubResource("AtlasTexture_gh0u6")
+texture_hover = SubResource("AtlasTexture_gh0u6")
+
+[node name="save_and_quit" type="TextureButton" parent="." unique_id=2133060182]
+offset_left = 384.0
+offset_top = 608.0
+offset_right = 446.0
+offset_bottom = 621.0
+scale = Vector2(4, 4)
+texture_normal = SubResource("AtlasTexture_bcwru")
+texture_pressed = SubResource("AtlasTexture_gsnt3")
+texture_hover = SubResource("AtlasTexture_gsnt3")
+
+[connection signal="pressed" from="resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="save_and_quit" to="." method="_on_save_and_quit_pressed"]

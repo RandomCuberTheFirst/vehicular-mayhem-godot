@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://b3ececpqv51uf"]
+
+[ext_resource type="Script" uid="uid://ddg0o8nwhu0pc" path="res://scripts/build_ui.gd" id="1_ey7ij"]
+[ext_resource type="Texture2D" uid="uid://cc13xthk18dsk" path="res://resources/UIelements/Speedometer.png" id="2_bo5kc"]
+[ext_resource type="Texture2D" uid="uid://behhcobfrw8ch" path="res://resources/UIelements/arrow.png" id="3_2tufp"]
+[ext_resource type="Texture2D" uid="uid://c2t4ljm3iyx6a" path="res://resources/heart.png" id="4_bo5kc"]
+[ext_resource type="FontFile" uid="uid://dsm3s2u78mfqi" path="res://resources/fonts/pixel-ace.otf" id="5_2tufp"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_tqsni"]
+font = ExtResource("5_2tufp")
+
+[sub_resource type="LabelSettings" id="LabelSettings_2yr6g"]
+font = ExtResource("5_2tufp")
+
+[sub_resource type="LabelSettings" id="LabelSettings_s8doq"]
+font = ExtResource("5_2tufp")
+
+[node name="build_ui" type="CanvasLayer" unique_id=701417051]
+script = ExtResource("1_ey7ij")
+
+[node name="speedometer" type="Sprite2D" parent="." unique_id=494977885]
+position = Vector2(136, 589)
+scale = Vector2(4, 4)
+texture = ExtResource("2_bo5kc")
+
+[node name="Arrow" type="Sprite2D" parent="." unique_id=1147179542]
+position = Vector2(136, 625)
+scale = Vector2(4, 4)
+texture = ExtResource("3_2tufp")
+offset = Vector2(0, -4)
+
+[node name="item" type="Sprite2D" parent="." unique_id=2120768791]
+position = Vector2(526, 386)
+scale = Vector2(8, 8)
+texture = ExtResource("4_bo5kc")
+
+[node name="score" type="Label" parent="." unique_id=1254068109]
+offset_top = 672.0
+offset_right = 68.0
+offset_bottom = 695.0
+scale = Vector2(4, 4)
+text = "8 kills"
+label_settings = SubResource("LabelSettings_tqsni")
+horizontal_alignment = 1
+
+[node name="money" type="Label" parent="." unique_id=138254581]
+offset_left = 280.0
+offset_top = 696.0
+offset_right = 320.0
+offset_bottom = 719.0
+scale = Vector2(2, 2)
+text = "$10"
+label_settings = SubResource("LabelSettings_2yr6g")
+
+[node name="speed" type="Label" parent="." unique_id=62044004]
+offset_left = 66.0
+offset_top = 637.0
+offset_right = 135.0
+offset_bottom = 660.0
+scale = Vector2(2, 2)
+text = "100 MPH"
+label_settings = SubResource("LabelSettings_s8doq")

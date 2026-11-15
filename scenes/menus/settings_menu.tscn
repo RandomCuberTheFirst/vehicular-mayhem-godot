@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://m4ig7spxguv5"]
+
+[ext_resource type="Texture2D" uid="uid://bvnwcd7e80e2x" path="res://resources/logoNoBg.png" id="1_7i3iu"]
+[ext_resource type="Script" uid="uid://coshcb0vt4y22" path="res://scripts/settings_menu.gd" id="1_s2d1y"]
+[ext_resource type="FontFile" uid="uid://dsm3s2u78mfqi" path="res://resources/fonts/pixel-ace.otf" id="2_s2d1y"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ojvp1"]
+font = ExtResource("2_s2d1y")
+
+[node name="settings_menu" type="Node2D" unique_id=121505847]
+script = ExtResource("1_s2d1y")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2021458371]
+z_index = 1
+offset_left = -15.0
+offset_top = -12.0
+offset_right = 1027.0
+offset_bottom = 773.0
+color = Color(0.17000002, 0.6679999, 1, 0.54901963)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=994835911]
+z_index = 1
+offset_left = 320.0
+offset_top = 256.0
+offset_right = 672.0
+offset_bottom = 632.0
+color = Color(0, 0.4560001, 0.72, 1)
+
+[node name="LogoNoBg" type="Sprite2D" parent="." unique_id=455206529]
+z_index = 1
+position = Vector2(496, 136)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("1_7i3iu")
+
+[node name="CRTon" type="CheckButton" parent="." unique_id=695709113]
+z_index = 1
+offset_left = 552.0
+offset_top = 272.0
+offset_right = 620.0
+offset_bottom = 303.0
+scale = Vector2(1.5, 1.5)
+theme_override_fonts/font = ExtResource("2_s2d1y")
+button_pressed = true
+text = "on"
+
+[node name="musicVolume" type="HSlider" parent="." unique_id=925688064]
+z_index = 1
+offset_left = 512.0
+offset_top = 328.0
+offset_right = 664.0
+offset_bottom = 344.0
+tick_count = 2
+ticks_on_borders = true
+
+[node name="SFXVolume" type="HSlider" parent="." unique_id=1948740808]
+z_index = 1
+offset_left = 512.0
+offset_top = 368.0
+offset_right = 664.0
+offset_bottom = 384.0
+tick_count = 2
+ticks_on_borders = true
+
+[node name="lureLabel" type="Label" parent="." unique_id=1630244321]
+z_index = 1
+offset_left = 336.0
+offset_top = 272.0
+offset_right = 488.0
+offset_bottom = 323.0
+scale = Vector2(1.5, 1.5)
+text = "CRT Filter
+Music Volume
+SFX Volume "
+label_settings = SubResource("LabelSettings_ojvp1")
+
+[node name="back" type="Button" parent="." unique_id=1102147297]
+z_index = 1
+offset_left = 488.0
+offset_top = 584.0
+offset_right = 533.0
+offset_bottom = 615.0
+text = "back"
+
+[connection signal="toggled" from="CRTon" to="." method="_on_check_button_toggled"]
+[connection signal="pressed" from="back" to="." method="_on_back_pressed"]

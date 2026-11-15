@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://br60y36nvi5w5"]
+
+[ext_resource type="Texture2D" uid="uid://c2t4ljm3iyx6a" path="res://resources/heart.png" id="1_g3shu"]
+[ext_resource type="Script" uid="uid://d2ejy2135hnbp" path="res://scripts/lure.gd" id="1_nplgl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bcwru"]
+radius = 104.0
+
+[node name="lure" type="Node2D" unique_id=1891308951]
+script = ExtResource("1_nplgl")
+
+[node name="item" type="Sprite2D" parent="." unique_id=1665909321]
+z_index = 4
+scale = Vector2(8, 8)
+texture = ExtResource("1_g3shu")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=309868888]
+collision_layer = 128
+collision_mask = 128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2072174633]
+shape = SubResource("CircleShape2D_bcwru")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

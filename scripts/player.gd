@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 
-const SPEED = 1.0
+const acceleration = 1.0
 var MAX_SPEED = 100.0
 const JUMP_VELOCITY = -400.0
 
@@ -23,17 +23,17 @@ func _physics_process(_delta: float) -> void:
 	else: MAX_SPEED = 100.0
 	if directionX:
 		if velocity.x < MAX_SPEED and velocity.x > -MAX_SPEED:
-			velocity.x += directionX * SPEED
+			velocity.x += directionX * acceleration
 			$piviot.scale.x = directionX
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.x = move_toward(velocity.x, 0, acceleration)
 
 	
 	if directionY:
 		if velocity.y < MAX_SPEED and velocity.y > -MAX_SPEED:
-			velocity.y += directionY * (SPEED*2/3)
+			velocity.y += directionY * (acceleration)
 	else:
-		velocity.y = move_toward(velocity.y, 0, SPEED)
+		velocity.y = move_toward(velocity.y, 0, acceleration)
 	
 	
 	#animation

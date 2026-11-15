@@ -10,13 +10,13 @@ var current_ui = null
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	open_menu("res://scenes/color_select.tscn")
+	RenderingServer.set_default_clear_color(Color("2aacff"))
+	open_menu("res://scenes/menus/start_menu.tscn")
 	set_level("res://scenes/levels/level_1.tscn")
 
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("LET_ME_LEAVE_BITCH"):
-		get_tree().quit()
-		#open_menu("res://scene/menus/pausemenu.tscn")
+	if Input.is_action_just_pressed("escape"):
+		open_menu("res://scenes/menus/pause_menu.tscn")
 
 func open_menu(menu_path: String):
 	if current_menu:
@@ -66,3 +66,13 @@ func add_player():
 		var new_player = load("res://assets/player/player.tscn")
 		var current_player = new_player.instantiate()
 		level_manager.add_child(current_player)
+
+func place_item(item_path: String, target_position: Vector2):
+	var new_item = load(item_path)
+	var item = new_item.instantiate()
+	$levelManager/builds.add_child(item)
+	item.global_position = $Camera2D.global_position + ((target_position - Vector2(512, 384))/4)
+	print("tp")
+	print((target_position - Vector2(512, 384))/10)
+	print("gp")
+	print($Camera2D.global_position)

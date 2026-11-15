@@ -3,6 +3,32 @@
 [ext_resource type="Script" uid="uid://cnl47o0hh27ii" path="res://scripts/main.gd" id="1_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://3hxs05jqw0au" path="res://scenes/player.tscn" id="2_sugp2"]
 [ext_resource type="Script" uid="uid://devg52u4olbea" path="res://scripts/camera_2d.gd" id="3_sugp2"]
+[ext_resource type="Shader" uid="uid://df26rq3u1ceum" path="res://shaders/betterCRT.gdshader" id="6_tefeu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bcwru"]
+shader = ExtResource("6_tefeu")
+shader_parameter/overlay = true
+shader_parameter/scanlines_opacity = 0.246000011685
+shader_parameter/scanlines_width = 0.110000005225
+shader_parameter/grille_opacity = 0.3
+shader_parameter/resolution = Vector2(640, 480)
+shader_parameter/pixelate = false
+shader_parameter/roll = false
+shader_parameter/roll_speed = 8.0
+shader_parameter/roll_size = 0.0
+shader_parameter/roll_variation = 1.8
+shader_parameter/distort_intensity = 0.20000000298023
+shader_parameter/noise_opacity = 0.4
+shader_parameter/noise_speed = 5.0
+shader_parameter/static_noise_intensity = 0.06
+shader_parameter/aberration = 0.01000004797499998
+shader_parameter/brightness = 1.4
+shader_parameter/discolor = true
+shader_parameter/warp_amount = 0.0
+shader_parameter/clip_warp = false
+shader_parameter/vignette_intensity = 0.2
+shader_parameter/vignette_opacity = 0.0
+shader_parameter/saturation = 0.3730000177175
 
 [node name="main" type="Node2D" unique_id=106922124]
 script = ExtResource("1_0wfyh")
@@ -14,7 +40,11 @@ offset_bottom = 40.0
 [node name="player" parent="levelManager" unique_id=400427378 instance=ExtResource("2_sugp2")]
 z_index = 1
 
+[node name="builds" type="Node2D" parent="levelManager" unique_id=518161765]
+z_index = 3
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=943458924]
+process_mode = 3
 zoom = Vector2(4, 4)
 script = ExtResource("3_sugp2")
 
@@ -28,3 +58,11 @@ process_mode = 2
 [node name="menuManager" type="CenterContainer" parent="menuManager" unique_id=1035282354]
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="shaders" type="CanvasLayer" parent="." unique_id=286013220]
+
+[node name="ColorRect" type="ColorRect" parent="shaders" unique_id=2018779834]
+material = SubResource("ShaderMaterial_bcwru")
+offset_right = 1024.0
+offset_bottom = 768.0
+mouse_filter = 2
