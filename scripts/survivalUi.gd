@@ -31,6 +31,8 @@ func _process(_delta: float) -> void:
 	if not tutorial_done:
 		tutorial()
 	
+		
+	
 func tutorial():
 	if $Control/moveControl.visible and Globals.speed > 50:
 		$Control/moveControl.hide()

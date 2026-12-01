@@ -49,8 +49,12 @@ offset_left = 512.0
 offset_top = 328.0
 offset_right = 664.0
 offset_bottom = 344.0
-tick_count = 2
+max_value = 2.0
+step = 0.1
+value = 1.0
+tick_count = 5
 ticks_on_borders = true
+ticks_position = 3
 
 [node name="SFXVolume" type="HSlider" parent="." unique_id=1948740808]
 z_index = 1
@@ -58,8 +62,12 @@ offset_left = 512.0
 offset_top = 368.0
 offset_right = 664.0
 offset_bottom = 384.0
-tick_count = 2
+max_value = 4.0
+step = 0.1
+value = 1.0
+tick_count = 5
 ticks_on_borders = true
+ticks_position = 3
 
 [node name="lureLabel" type="Label" parent="." unique_id=1630244321]
 z_index = 1
@@ -75,11 +83,13 @@ label_settings = SubResource("LabelSettings_ojvp1")
 
 [node name="back" type="Button" parent="." unique_id=1102147297]
 z_index = 1
-offset_left = 488.0
+offset_left = 480.0
 offset_top = 584.0
-offset_right = 533.0
+offset_right = 525.0
 offset_bottom = 615.0
 text = "back"
 
 [connection signal="toggled" from="CRTon" to="." method="_on_check_button_toggled"]
+[connection signal="drag_ended" from="musicVolume" to="." method="_on_music_volume_drag_ended"]
+[connection signal="drag_ended" from="SFXVolume" to="." method="_on_sfx_volume_drag_ended"]
 [connection signal="pressed" from="back" to="." method="_on_back_pressed"]

@@ -3,5 +3,5 @@
 	"kills": 0,
 	"money": 0,
 	"builds": [],
-	"invantory": ["lure", 0, "turret", 0],
+	"invantory": ["lure", 0.0, "turret", 0.0],
 }

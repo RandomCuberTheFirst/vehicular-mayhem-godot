@@ -2,7 +2,7 @@ extends Node2D
 
 @onready var main = get_tree().current_scene
 
-@onready var items = Globals.read_item_in_save("invantory")
+@onready var items = Globals.invantory
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -40,5 +40,5 @@ func _on_lure_place_pressed() -> void:
 		close_build_menu()
 
 func close_build_menu():
-	Globals.write_item_data_to_save("invantory", items)
+	Globals.invantory = items
 	main.close_menu()

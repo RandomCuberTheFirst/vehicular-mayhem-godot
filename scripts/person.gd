@@ -25,18 +25,21 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	#movement and movement styles
-	if scared:
-		if attract_effect.emitting:
-			attract_effect.emitting = false
-		run_away(delta)
-	elif attracted:
-		if not attract_effect.emitting:
-			attract_effect.emitting = true
-		attraction(delta)
+	if not bleedout and not player:
+		if scared:
+			if attract_effect.emitting:
+				attract_effect.emitting = false
+			run_away(delta)
+		elif attracted:
+			if not attract_effect.emitting:
+				attract_effect.emitting = true
+			attraction(delta)
+		else:
+			if attract_effect.emitting:
+				attract_effect.emitting = false
+			wander(delta)
 	else:
-		if attract_effect.emitting:
-			attract_effect.emitting = false
-		wander(delta)
+		velocity *= 0.9
 	
 	if navigation_agent_2d.is_target_reached() == false:
 		velocity = velocity.lerp(direction * SPEED, delta)
@@ -131,16 +134,18 @@ func is_moving():
 	else:
 		return false
 
-# death
+# hit death
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body:
 		player = body
 		animSprite.set_self_modulate(Color(0.925, 0.0, 0.18, 1.0))
-		velocity = player.velocity
+		velocity = player.velocity*1.5
 		global.points += 1
 		global.money += 10
 		animSprite.animation = character + "D"
-		get_node("scream" + str(randi_range(1, 3))).playing = true
+		var scream = "scream" + str(randi_range(1, 3))
+		get_node(scream).volume_linear *= Globals.SFXVol
+		get_node(scream).playing = true
 		await get_tree().create_timer(1).timeout
 		queue_free()
 		global.people -= 1

@@ -26,6 +26,8 @@ func open_menu(menu_path: String):
 	current_menu = new_menu_scene.instantiate()
 	menu_manager.add_child(current_menu)
 	get_tree().paused = true
+	$backgroundMusic.playing = false
+	$menuMusic.playing = true
 
 func is_menu_open():
 	if current_menu:
@@ -38,6 +40,8 @@ func close_menu():
 		get_tree().paused = false
 		current_menu.queue_free()
 		current_menu = null
+		$menuMusic.playing = false
+		$backgroundMusic.playing = true
 
 func set_level(scene_path):
 	if $levelManager/player:

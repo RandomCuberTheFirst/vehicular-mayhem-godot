@@ -44,7 +44,7 @@ offset_left = 208.0
 offset_top = 680.0
 offset_right = 434.0
 offset_bottom = 703.0
-text = "colect some money from kills"
+text = "collect some money from kills"
 label_settings = SubResource("LabelSettings_kd7ng")
 
 [node name="build" type="Label" parent="Control" unique_id=405826728]

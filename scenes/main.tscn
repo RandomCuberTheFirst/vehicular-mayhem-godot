@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://cnl47o0hh27ii" path="res://scripts/main.gd" id="1_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://3hxs05jqw0au" path="res://scenes/player.tscn" id="2_sugp2"]
 [ext_resource type="Script" uid="uid://devg52u4olbea" path="res://scripts/camera_2d.gd" id="3_sugp2"]
+[ext_resource type="AudioStream" uid="uid://cbuyob2gbfd3s" path="res://resources/music/beats.mp3" id="5_tbgi4"]
+[ext_resource type="AudioStream" uid="uid://dar4pcmxrdmg1" path="res://resources/music/menuMusic.mp3" id="6_o6xl0"]
 [ext_resource type="Shader" uid="uid://df26rq3u1ceum" path="res://shaders/betterCRT.gdshader" id="6_tefeu"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bcwru"]
@@ -66,3 +68,12 @@ material = SubResource("ShaderMaterial_bcwru")
 offset_right = 1024.0
 offset_bottom = 768.0
 mouse_filter = 2
+
+[node name="backgroundMusic" type="AudioStreamPlayer" parent="." unique_id=103673967]
+process_mode = 3
+stream = ExtResource("5_tbgi4")
+parameters/looping = true
+
+[node name="menuMusic" type="AudioStreamPlayer" parent="." unique_id=246765821]
+stream = ExtResource("6_o6xl0")
+parameters/looping = true

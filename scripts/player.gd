@@ -1,6 +1,5 @@
 extends CharacterBody2D
 
-
 const acceleration = 1.0
 var MAX_SPEED = 100.0
 const JUMP_VELOCITY = -400.0
@@ -19,8 +18,10 @@ func _physics_process(_delta: float) -> void:
 	#movement
 	var directionX := Input.get_axis("leftyloosey", "rightytighty")
 	var directionY := Input.get_axis("upsie", "down")
+	
 	if directionX and directionY: MAX_SPEED = 50.0
 	else: MAX_SPEED = 100.0
+	
 	if directionX:
 		if velocity.x < MAX_SPEED and velocity.x > -MAX_SPEED:
 			velocity.x += directionX * acceleration
@@ -34,6 +35,7 @@ func _physics_process(_delta: float) -> void:
 			velocity.y += directionY * (acceleration)
 	else:
 		velocity.y = move_toward(velocity.y, 0, acceleration)
+	
 	
 	
 	#animation
@@ -71,7 +73,7 @@ func _physics_process(_delta: float) -> void:
 			$engineSound.playing = true
 		$engineSound.pitch_scale = $"/root/Globals".speed*2/100
 		$engineSound.volume_db = ($"/root/Globals".speed/100)*20-10
+		$engineSound.volume_linear *= Globals.SFXVol
 	else:
 		$engineSound.playing = false
-	# *2/100
 	move_and_slide()

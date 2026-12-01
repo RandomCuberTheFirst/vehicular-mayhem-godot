@@ -123,19 +123,28 @@ text = "Your Invantory"
 label_settings = SubResource("LabelSettings_bcwru")
 horizontal_alignment = 1
 
-[node name="lurePlace" type="Button" parent="invantoryMenu" unique_id=2068687872]
+[node name="Button" type="Button" parent="invantoryMenu" unique_id=1416924698]
 z_index = 1
 offset_left = 176.0
 offset_top = 224.0
-offset_right = 215.0
+offset_right = 256.0
+offset_bottom = 278.0
+text = "build 
+remover"
+
+[node name="lurePlace" type="Button" parent="invantoryMenu" unique_id=2068687872]
+z_index = 1
+offset_left = 264.0
+offset_top = 224.0
+offset_right = 303.0
 offset_bottom = 255.0
 text = "lure"
 
 [node name="lureLabel" type="Label" parent="invantoryMenu" unique_id=938859802]
 z_index = 1
-offset_left = 176.0
+offset_left = 264.0
 offset_top = 263.0
-offset_right = 216.0
+offset_right = 304.0
 offset_bottom = 287.0
 text = "0"
 label_settings = SubResource("LabelSettings_o1rxj")
@@ -143,17 +152,17 @@ horizontal_alignment = 1
 
 [node name="turret" type="Button" parent="invantoryMenu" unique_id=1944883708]
 z_index = 1
-offset_left = 224.0
+offset_left = 312.0
 offset_top = 224.0
-offset_right = 263.0
+offset_right = 366.0
 offset_bottom = 255.0
 text = "turret"
 
 [node name="turretLabel" type="Label" parent="invantoryMenu" unique_id=1080238545]
 z_index = 1
-offset_left = 224.0
+offset_left = 312.0
 offset_top = 263.0
-offset_right = 280.0
+offset_right = 368.0
 offset_bottom = 287.0
 text = "0"
 label_settings = SubResource("LabelSettings_o1rxj")
